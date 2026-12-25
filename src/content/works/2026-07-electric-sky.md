@@ -1,0 +1,41 @@
+---
+title: Resident Frequency
+kind: installation
+hidden: false
+event: Electric SKY
+start: 2026-07-30
+end: 2026-08-02
+city: Skykomish, WA
+medium: Generative sound and visuals from a site sensor network (ESP32), quadraphonic
+artists:
+- Evan Chakroff
+- Adrian MacDonald
+- Kevin Landesman
+photos:
+- image: /src/uploads/tent.jpg
+  alt: Tent at night with blue and violet projections on its fabric walls and people on beanbags
+- image: /src/uploads/field.jpg
+  alt: The lit tent seen across the field at dusk
+- image: /src/uploads/controls.jpg
+  alt: Small keyboard and lit grid controller on the tent floor
+videos:
+- url: https://www.youtube.com/watch?v=-osjL2OiVwk
+  label: Documentation
+- url: https://www.youtube.com/watch?v=KrZUT0ojgSw
+  label: Quadraphonic recording, audio only
+process:
+- name: Site
+  text: Solar powered ESP32 weather and audio station on the riverbank. A second ESP32 among the hangout spaces.
+- name: Data
+  text: 100Hz streams from both nodes.
+- name: MIDI
+  text: Streams converted into MIDI channels.
+- name: Tent
+  text: Evolving, generative sound and visuals.
+links:
+- label: Electric SKY 2026 wrap-up with photos
+  url: https://electricskyartcamp.com/2026-electric-sky-wrap-up-summary-with-photos/
+---
+Signals from the environment create musical and visual source material for an immersive vibe out tent. A multi-node sensor network placed around the site, including a solar powered ESP32 weather and audio station on the Skykomish riverbank and a second ESP32 reading human energy from the center of the Electric Sky hangout spaces, sends 100Hz data streams that are converted into MIDI channels and become evolving, generative compositions.
+
+The sound also draws on field recordings from the nearby river, with freight trains passing in the night.

@@ -1,0 +1,41 @@
+---
+// Places every work by date. Labels move to a free row by themselves when new works are added.
+import { month, type Work } from '../lib/works';
+const { works } = Astro.props as { works: Work[] };
+const DAY = 864e5, ROW = 54;
+const line2 = (w: Work) => [w.data.event, month(w.data.start)].filter(Boolean).join(', ');
+const size = (w: Work) => Math.max(w.data.title.length * 9.4, line2(w).length * 7.4) + 26;
+const t = works.map((w) => +w.data.start);
+const first = Math.min(...t), last = Math.max(...t);
+const PX = Math.max(320 / 365, 900 / Math.max(1, (last - first) / DAY)); // pixels per day
+const raw = (d: number) => ((d - first) / DAY) * PX;
+const pad = Math.max(...works.map((w) => size(w) - raw(+w.data.start))); // room for the first label
+const width = Math.round(pad + raw(last) + 24);
+const x = (d: number) => pad + raw(d);
+const pct = (px: number) => `${(px / width) * 100}%`;
+// Each label sits left of its stem. Going forward in time, a label moves one row further out
+// than any earlier work it would cover, so labels and stems never cross.
+function lane(kind: string) {
+  const done: { px: number; r: number }[] = [];
+  const items = works.filter((w) => w.data.kind === kind).sort((a, b) => +a.data.start - +b.data.start).map((w) => {
+    const px = x(+w.data.start);
+    const r = Math.max(-1, ...done.filter((e) => e.px > px - size(w)).map((e) => e.r)) + 1;
+    done.push({ px, r });
+    return { w, px, r };
+  });
+  return { items, height: Math.max(1, ...done.map((e) => e.r + 1)) * ROW + 14 };
+}
+const up = lane('installation'), down = lane('performance');
+const years = [];
+for (let y = new Date(first).getUTCFullYear(); Date.UTC(y, 0) < last; y++) { const px = x(Date.UTC(y, 0)); if (px >= 0) years.push({ y, px }); };
+---
+<section class="time" id="timeline">
+  <div class="in"><h2>Timeline</h2><p class="key"><span class="i">Installations</span>{down.items.length > 0 && <span class="p">Live sets</span>}</p></div>
+  <div class="strip" tabindex="0" role="region" aria-label="Timeline, scrolls sideways">
+    <div class="track" style={`min-width:${width}px;height:${up.height + 34 + (down.items.length ? down.height : 0)}px`}>
+      <div class="axis" style={`top:${up.height}px`}>{years.map((y) => <span style={`left:${pct(y.px)}`}>{y.y}</span>)}</div>
+      {up.items.map((e) => <a class="ev i" href={`#${e.w.id}`} style={`right:${pct(width - e.px)};top:${up.height - (e.r + 1) * ROW}px;height:${(e.r + 1) * ROW}px`}><b>{e.w.data.title}</b><span>{line2(e.w)}</span></a>)}
+      {down.items.map((e) => <a class="ev p" href={`#${e.w.id}`} style={`right:${pct(width - e.px)};top:${up.height + 34}px;height:${(e.r + 1) * ROW}px`}><b>{e.w.data.title}</b><span>{line2(e.w)}</span></a>)}
+    </div>
+  </div>
+</section>

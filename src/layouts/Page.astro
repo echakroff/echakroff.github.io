@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import { PREVIEW } from '../lib/works';
+import '../styles.css';
+const { title, description, home = import.meta.env.BASE_URL } = Astro.props;
+const me = (await getEntry('about', 'about'))!.data.name;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{PREVIEW && <meta name="claude:search" content="Preview of a sound artist's portfolio site: a large night photograph, a timeline of installations and live sets, and a list of works that expand in place. Dark page with a bright blue band." />}
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="in"><a href={home}><b>{me}</b></a><nav><a href={`${home}#works`}>Works</a><a href={`${home}#timeline`}>Timeline</a><a href={`${home}#about`}>About</a></nav></div></header>
+<main><slot /></main>
+</body>
+</html>

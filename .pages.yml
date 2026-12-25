@@ -1,0 +1,75 @@
+media:
+  input: src/uploads
+  output: /src/uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: works
+    label: Works
+    type: collection
+    path: src/content/works
+    filename: '{fields.start}-{primary}.md'
+    view:
+      fields: [title, event, start, kind]
+      primary: title
+      default: { sort: start, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        default: installation
+        options:
+          values:
+            - { value: installation, label: Installation }
+            - { value: performance, label: Live set }
+            - { value: exhibition-design, label: Exhibition design }
+      - { name: hidden, label: Hide from the site, type: boolean, default: false }
+      - { name: event, label: Event or festival, type: string }
+      - { name: start, label: First day, type: date, required: true }
+      - { name: end, label: Last day, type: date, description: Leave empty for a one-day event. }
+      - { name: venue, label: Venue, type: string }
+      - { name: city, label: City, type: string }
+      - { name: medium, label: Medium, type: string }
+      - { name: artists, label: Artists, type: string, list: true, description: 'Everyone credited, in order.' }
+      - { name: role, label: Role or credit, type: string, description: Only for exhibition design. }
+      - { name: body, label: Description, type: rich-text }
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        description: The first photo is the main one. Use JPG, PNG or WebP.
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: What it shows, type: string, description: For people who can't see the photo. }
+          - { name: credit, label: Photographer, type: string }
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - { name: url, label: YouTube link, type: string }
+          - { name: label, label: Name, type: string }
+      - name: process
+        label: How it works (optional steps)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Step, type: string }
+          - { name: text, label: Explanation, type: string }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: url, label: Address, type: string }
+  - name: about
+    label: About
+    type: file
+    path: src/content/about.md
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: intro, label: Line on the front page, type: string }
+      - { name: body, label: About text, type: rich-text }

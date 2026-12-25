@@ -1,0 +1,7 @@
+---
+import { dates, place } from '../lib/works';
+const { work } = Astro.props;
+const d = work.data;
+const rows = [['Date', dates(d)], ['Place', place(work)], ['Medium', d.medium], [d.artists.length > 1 ? 'Artists' : 'Artist', d.artists.join(', ')]].filter(([, v]) => v);
+---
+<dl>{rows.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
