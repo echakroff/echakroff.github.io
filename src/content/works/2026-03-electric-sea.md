@@ -15,6 +15,11 @@ artists:
 - Chris Saldanha
 - Adrian MacDonald
 - Jordan Sanchez
+photos:
+- image: /src/uploads/electric-sea-players.jpg
+  alt: Three people at a table of synthesizers and a keyboard, in front of red, green and blue projections of a building
+- image: /src/uploads/electric-sea-instruments.jpg
+  alt: Table with a modular synthesizer in a record player case, sequencers, a laptop, a projector and a mixer
 links:
 - label: Electric SEA showcase projects
   url: https://electricsea.art/showcaseexhibitionprojects/

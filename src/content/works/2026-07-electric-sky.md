@@ -12,10 +12,14 @@ artists:
 - Adrian MacDonald
 - Kevin Landesman
 photos:
-- image: /src/uploads/tent.jpg
-  alt: Tent at night with blue and violet projections on its fabric walls and people on beanbags
-- image: /src/uploads/field.jpg
-  alt: The lit tent seen across the field at dusk
+- image: /src/uploads/electric-sky-tent-night.jpg
+  alt: Tent at night with projections glowing through its fabric walls
+- image: /src/uploads/electric-sky-inside.jpg
+  alt: Inside the tent, points of light and scrolling data projected on hanging fabric above a beanbag
+- image: /src/uploads/electric-sky-projection.jpg
+  alt: Music software and data projected across the tent roof and mesh wall at night
+- image: /src/uploads/electric-sky-tent-day.jpg
+  alt: The tent in the field by day, with beanbags inside and speakers around it
 - image: /src/uploads/controls.jpg
   alt: Small keyboard and lit grid controller on the tent floor
 videos:

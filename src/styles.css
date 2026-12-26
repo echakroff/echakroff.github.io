@@ -62,6 +62,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
 .path li{border-top:3px solid #fff;padding-top:12px}.path li:last-child{border-color:var(--lit)}.path b{display:block;font-size:22px}
 .media{padding-block:52px}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:40px}
+.stills:has(figure:nth-child(3)){display:block;columns:340px;column-gap:16px}.stills:has(figure:nth-child(3)) figure{break-inside:avoid;margin-bottom:16px}
 figure{margin:0}figcaption{color:var(--dim);font-size:15px;padding-top:6px}
 .back{margin:32px 0 0}
 @media(max-width:680px){

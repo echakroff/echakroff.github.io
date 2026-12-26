@@ -10,6 +10,8 @@ medium: Multichannel audio installation
 artists:
 - Evan Chakroff
 photos:
+- image: /src/uploads/noise-wash-1-equipment.jpg
+  alt: Laptop running a virtual modular synthesizer beside a modular synthesizer in a record player case
 - image: /src/uploads/noise-wash-1.jpg
   alt: Laptop running a mixer among the pipes and machinery of the steam plant
 videos:
