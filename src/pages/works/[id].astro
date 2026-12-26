@@ -19,11 +19,11 @@ const links = d.links.filter((l) => l.url);
 const home = PREVIEW ? import.meta.env.PUBLIC_OVERVIEW_URL : import.meta.env.BASE_URL;
 ---
 <Page title={`${d.title}, ${heading}`} description={d.medium ?? d.title} home={home}>
-  {first && <div class="hero"><Image src={first.src} alt={first.alt} width={1600} widths={[700, 1280, 1600]} sizes="100vw" loading="eager" /></div>}
+  {first && <div class="hero"><Image src={first.src} alt={first.alt} width={1600} widths={[700, 1280, 1600]} sizes="100vw" loading="eager" />{first.credit && <p class="in credit">{first.credit}</p>}</div>}
   <section class="in top"><div><h1><span>{d.title}</span><span>{heading}</span></h1><Content /></div><Facts work={w} /></section>
   {steps.length > 0 && <section class="path"><div class="in"><h2>How it works</h2><ol>{steps.map((s) => <li><b>{s.name}</b>{s.text}</li>)}</ol></div></section>}
   <section class="in media">
-    {rest.length > 0 && <div class="stills">{rest.map((p) => <figure><Image src={p.src} alt={p.alt} width={1000} />{p.credit && <figcaption>Photo: {p.credit}</figcaption>}</figure>)}</div>}
+    {rest.length > 0 && <div class="stills">{rest.map((p) => <figure><Image src={p.src} alt={p.alt} width={1000} />{p.credit && <figcaption>{p.credit}</figcaption>}</figure>)}</div>}
     {(d.videos.length > 0 || links.length > 0) && <h2>Video and links</h2>}
     <Videos items={d.videos} />
     {links.length > 0 && <ul class="rows">{links.map((l) => <li><a href={l.url}><b>{l.label ?? l.url}</b><span>Open</span></a></li>)}</ul>}

@@ -11,9 +11,13 @@ artists:
 - Evan Chakroff
 - Adrian MacDonald
 - Christopher Saldanha
+photos:
+- image: /src/uploads/podquad-patch.jpg
+  alt: Synthesizer patch on screen, with a pitch follower, slope detectors and scopes joined by coloured cables
+  credit: Still from the preparation video
 videos:
 - url: https://www.youtube.com/watch?v=9pOijGzUAq4
-  label: Full recording, 30 minutes
+  label: Full recording, 30 minutes, audio only
 - url: https://www.youtube.com/watch?v=Lk-BeykWTjA
   label: Preparation, September 2025
 - url: https://www.youtube.com/watch?v=YTUHno3R8gk

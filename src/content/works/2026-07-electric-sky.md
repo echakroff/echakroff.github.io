@@ -22,10 +22,6 @@ photos:
     alt: >-
       Music software and data projected across the tent roof and mesh wall at
       night
-  - image: /src/uploads/electric-sky-tent-day.jpg
-    alt: The tent in the field by day, with beanbags inside and speakers around it
-  - image: /src/uploads/controls.jpg
-    alt: Small keyboard and lit grid controller on the tent floor
 videos:
   - url: https://www.youtube.com/watch?v=-osjL2OiVwk
     label: Documentation

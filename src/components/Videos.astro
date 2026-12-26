@@ -1,16 +1,17 @@
 ---
-import { PREVIEW, video } from '../lib/works';
+import { PREVIEW, player } from '../lib/works';
 const { items } = Astro.props;
-const list = items.filter((v) => v.url).map((v) => ({ ...v, ...video(v.url) }));
+const list = items.filter((v) => v.url).map((v) => ({ ...v, play: v.link_only || PREVIEW ? undefined : player(v.url) }));
 ---
-{list.length > 0 && <ul class="rows">{list.map((v) => <li><a href={v.url} data-yt={PREVIEW ? undefined : v.id} data-start={v.start || undefined}><b>{v.label ?? 'Video'}</b><span>{v.id ? 'Play' : 'Open'}</span></a></li>)}</ul>}
+{list.length > 0 && <ul class="rows">{list.map((v) => <li><a href={v.url} data-src={v.play?.src} data-from={v.play?.from}><b>{v.label ?? 'Video'}</b><span>{v.play ? 'Play' : 'Open'}</span></a></li>)}</ul>}
 <script>
-  // Nothing loads from YouTube until someone presses play.
-  document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+  // Nothing loads from YouTube or Flickr until someone presses play.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-src]').forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&start=${a.dataset.start ?? 0}`;
+    f.src = a.dataset.src!;
+    f.className = a.dataset.from!;
     f.title = a.querySelector('b')!.textContent!;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';

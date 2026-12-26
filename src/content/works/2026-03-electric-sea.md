@@ -20,6 +20,11 @@ photos:
   alt: Three people at a table of synthesizers and a keyboard, in front of red, green and blue projections of a building
 - image: /src/uploads/electric-sea-instruments.jpg
   alt: Table with a modular synthesizer in a record player case, sequencers, a laptop, a projector and a mixer
+videos:
+- url: https://www.flickr.com/photos/evandagan/55374537420/
+  label: Walk through the room, 54 seconds
+- url: https://www.flickr.com/photos/evandagan/55374536215/
+  label: Instruments, 40 seconds
 links:
 - label: Electric SEA showcase projects
   url: https://electricsea.art/showcaseexhibitionprojects/

@@ -43,14 +43,15 @@ content:
         fields:
           - { name: image, label: Photo, type: image }
           - { name: alt, label: What it shows, type: string, description: For people who can't see the photo. }
-          - { name: credit, label: Photographer, type: string }
+          - { name: credit, label: "Credit, shown as written (such as Photo: Name)", type: string }
       - name: videos
         label: Videos
         type: object
         list: true
         fields:
-          - { name: url, label: YouTube link, type: string }
+          - { name: url, label: YouTube or Flickr link, type: string }
           - { name: label, label: Name, type: string }
+          - { name: link_only, label: Open on YouTube instead of playing here (for videos that block it), type: boolean }
       - name: process
         label: How it works (optional steps)
         type: object
@@ -70,6 +71,6 @@ content:
     type: file
     path: src/content/about.md
     fields:
-      - { name: name, label: Name, type: string, required: true }
+      - { name: name, label: Site title, type: string, required: true }
       - { name: intro, label: Line on the front page, type: string }
       - { name: body, label: About text, type: rich-text }

@@ -18,7 +18,7 @@ header a{display:inline-block;padding:14px 0;text-decoration:none}header nav a+a
 .intro{padding-block:32px 40px}.intro h1{margin-bottom:12px}.intro p{margin:0;color:var(--dim)}
 
 .time,.path{background:var(--blue)}
-.time{padding-block:32px 26px}
+.time{padding-block:32px 26px;margin-top:64px}
 .time .in{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 20px}
 .key{margin:0 0 18px;display:flex;gap:20px}.key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px}
 .key .i::before{background:#fff}.key .p::before{background:var(--lit)}
@@ -52,6 +52,7 @@ dl{margin:4px 0 8px}dt{color:var(--dim);font-size:15px}dd{margin:0 0 12px}
 .rows a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;text-decoration:none}
 .rows a:hover b{text-decoration:underline}.rows span{color:var(--dim)}
 iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
+iframe.flickr{aspect-ratio:3/4;max-height:80vh}
 .about{padding-block:60px 70px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
 .about h2{grid-column:1/-1}
 .plain li{margin-bottom:12px}.plain b,.plain span{display:block}.plain span{color:var(--dim);font-size:15px}
@@ -64,6 +65,7 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:40px}
 .stills:has(figure:nth-child(3)){display:block;columns:340px;column-gap:16px}.stills:has(figure:nth-child(3)) figure{break-inside:avoid;margin-bottom:16px}
 figure{margin:0}figcaption{color:var(--dim);font-size:15px;padding-top:6px}
+.credit{margin-block:0;padding-top:10px;color:var(--dim);font-size:15px}
 .back{margin:32px 0 0}
 @media(max-width:680px){
   summary{grid-template-columns:minmax(0,1fr) 92px 18px;gap:2px 14px}

@@ -17,7 +17,7 @@ At https://app.pagescms.org, open this repository.
 - **Change a work:** open it, edit, save.
 - **Add photos:** in a work, add an item under Photos and upload. The first photo is the main one.
   Use JPG, PNG or WebP. iPhone HEIC photos need exporting as JPG first. Large photos are resized for the web automatically, but keep each under 25 MB.
-- **Add a video:** paste its YouTube link. To start partway through, add `&t=` and the number of seconds, such as `&t=90`.
+- **Add a video:** paste its YouTube or Flickr link. To start partway through, add `&t=` and the number of seconds, such as `&t=90`. If YouTube says the video can't play on other sites, turn on "Open on YouTube".
 - **Take a work off the site without deleting it:** turn on "Hide from the site". The file is still visible in the public repository.
 - **Change the front page line or biography:** About.
 

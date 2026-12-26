@@ -15,13 +15,13 @@ const design = all.filter((w) => w.data.kind === 'exhibition-design');
 const groups = [['installation', 'Installations'], ['performance', 'Live sets']]
   .map(([k, label]) => ({ label, items: sound.filter((w) => w.data.kind === k) })).filter((g) => g.items.length);
 const body = new Map(await Promise.all(sound.map(async (w) => [w.id, (await render(w)).Content] as const)));
-const lead = sound.map((w) => ({ w, p: photos(w)[0] })).find((x) => x.p);
+// The large picture on top is the newest installation that has a photo.
+const lead = sound.filter((w) => w.data.kind === 'installation').map((w) => ({ w, p: photos(w)[0] })).find((x) => x.p);
 const page = (id: string) => PREVIEW ? (id === '2026-07-electric-sky' ? import.meta.env.PUBLIC_SAMPLE_URL : undefined) : `${import.meta.env.BASE_URL}works/${id}/`;
 ---
 <Page title={about.data.name} description={about.data.intro} home={PREVIEW ? '' : undefined}>
   {lead && <a class="hero" href={`#${lead.w.id}`}><Image src={lead.p.src} alt={lead.p.alt} width={1600} widths={[700, 1280, 1600]} sizes="100vw" loading="eager" /></a>}
   <section class="in intro"><h1>{about.data.intro ?? about.data.name}</h1>{lead && <p>Above: {lead.w.data.title}, {[lead.w.data.event, month(lead.w.data.start)].filter(Boolean).join(', ')}</p>}</section>
-  <Timeline works={sound} />
   <div class="in" id="works">
     {groups.map((g) => <section class="group"><h2>{g.label}</h2>
       {g.items.map((w) => { const Body = body.get(w.id)!; const pics = photos(w); const link = page(w.id); return (
@@ -35,6 +35,7 @@ const page = (id: string) => PREVIEW ? (id === '2026-07-electric-sky' ? import.m
         </details>); })}
     </section>)}
   </div>
+  <Timeline works={sound} />
   <section class="in about" id="about"><h2>About</h2><div><About /></div>
     {design.length > 0 && <div><h3>Exhibition design</h3><ul class="plain">{design.map((w) => <li><b>{w.data.title}</b><span>{[place(w), dates(w.data)].filter(Boolean).join('. ')}</span></li>)}</ul></div>}
   </section>

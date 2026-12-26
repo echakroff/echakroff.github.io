@@ -23,7 +23,7 @@ const works = defineCollection({
     artists: list(z.coerce.string()),
     role: text,
     photos: list(z.object({ image: text, alt: text, credit: text })),
-    videos: list(z.object({ url: text, label: text })),
+    videos: list(z.object({ url: text, label: text, link_only: z.preprocess((v) => blank(v) ?? false, z.boolean()) })),
     process: list(z.object({ name: text, text: text })),
     links: list(z.object({ label: text, url: text })),
   }),
