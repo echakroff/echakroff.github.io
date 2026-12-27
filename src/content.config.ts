@@ -14,6 +14,7 @@ const works = defineCollection({
     title: z.coerce.string(),
     kind: z.enum(['installation', 'performance', 'exhibition-design']),
     hidden: z.preprocess((v) => blank(v) ?? false, z.boolean()),
+    front: z.preprocess((v) => blank(v) ?? false, z.boolean()),
     event: text,
     start: z.coerce.date(),
     end: date,

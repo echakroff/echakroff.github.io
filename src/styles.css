@@ -58,6 +58,7 @@ dl{margin:4px 0 8px}dt{color:var(--dim);font-size:15px}dd{margin:0 0 12px}
 .rows a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;text-decoration:none}
 .rows a:hover b{text-decoration:underline}.rows span{color:var(--dim)}
 iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
+video{display:block;width:100%;max-height:80vh;margin-bottom:12px;background:#000}
 iframe.flickr{aspect-ratio:3/4;max-height:80vh}
 .about{padding-block:60px 70px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
 .about h2{grid-column:1/-1}

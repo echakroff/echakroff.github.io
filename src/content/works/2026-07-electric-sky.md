@@ -2,6 +2,7 @@
 title: "Resident Frequency #3"
 kind: installation
 hidden: false
+front: true
 event: Electric SKY
 start: 2026-07-30
 end: 2026-08-02

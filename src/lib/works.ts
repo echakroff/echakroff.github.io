@@ -16,11 +16,12 @@ export function photos(w: Work) {
   });
 }
 
-/** Player address for a usual YouTube link (with its start time) or a Flickr video page. Other links stay plain links. */
+/** Player address for a usual YouTube link (with its start time) a Flickr video page, or an .mp4 in public/media. Other links stay plain links. */
 export function player(url: string) {
   const id = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
   const start = Number(url.match(/[?&](?:t|start)=(\d+)/)?.[1] ?? 0);
   if (id) return { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${start}`, from: 'youtube' };
+  if (/^\/.+\.mp4$/i.test(url)) return { src: import.meta.env.BASE_URL.replace(/\/$/, '') + url, from: 'file' };
   const flickr = url.match(/flickr\.com\/photos\/[^/]+\/(\d+)/)?.[1];
   return flickr ? { src: `https://embedr.flickr.com/photos/${flickr}`, from: 'flickr' } : undefined;
 }

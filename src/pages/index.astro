@@ -15,8 +15,9 @@ const design = all.filter((w) => w.data.kind === 'exhibition-design');
 const groups = [['installation', 'Installations'], ['performance', 'Live sets']]
   .map(([k, label]) => ({ k, label, items: sound.filter((w) => w.data.kind === k) })).filter((g) => g.items.length);
 const body = new Map(await Promise.all(sound.map(async (w) => [w.id, (await render(w)).Content] as const)));
-// The large picture on top is the newest installation that has a photo.
-const lead = sound.filter((w) => w.data.kind === 'installation').map((w) => ({ w, p: photos(w)[0] })).find((x) => x.p);
+// The large picture on top is the work marked for the front page, or else the newest installation with a photo.
+const installs = sound.filter((w) => w.data.kind === 'installation');
+const lead = [...installs.filter((w) => w.data.front), ...installs].map((w) => ({ w, p: photos(w)[0] })).find((x) => x.p);
 const page = (id: string) => PREVIEW ? (id === '2026-07-electric-sky' ? import.meta.env.PUBLIC_SAMPLE_URL : undefined) : `${import.meta.env.BASE_URL}works/${id}/`;
 ---
 <Page title={about.data.name} description={about.data.intro} home={PREVIEW ? '' : undefined}>

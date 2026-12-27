@@ -3,12 +3,19 @@ import { PREVIEW, player } from '../lib/works';
 const { items } = Astro.props;
 const list = items.filter((v) => v.url).map((v) => ({ ...v, play: v.link_only || PREVIEW ? undefined : player(v.url) }));
 ---
-{list.length > 0 && <ul class="rows">{list.map((v) => <li><a href={v.url} data-src={v.play?.src} data-from={v.play?.from}><b>{v.label ?? 'Video'}</b><span>{v.play ? 'Play' : 'Open'}</span></a></li>)}</ul>}
+{list.length > 0 && <ul class="rows">{list.map((v) => <li><a href={v.play?.from === 'file' ? v.play.src : v.url} data-src={v.play?.src} data-from={v.play?.from}><b>{v.label ?? 'Video'}</b><span>{v.play ? 'Play' : 'Open'}</span></a></li>)}</ul>}
 <script>
   // Nothing loads from YouTube or Flickr until someone presses play.
   document.querySelectorAll<HTMLAnchorElement>('a[data-src]').forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey) return;
     e.preventDefault();
+    if (a.dataset.from === 'file') {
+      const v = document.createElement('video');
+      Object.assign(v, { src: a.dataset.src, controls: true, autoplay: true, playsInline: true });
+      v.setAttribute('aria-label', a.querySelector('b')!.textContent!);
+      a.replaceWith(v);
+      return;
+    }
     const f = document.createElement('iframe');
     f.src = a.dataset.src!;
     f.className = a.dataset.from!;
