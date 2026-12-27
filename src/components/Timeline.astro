@@ -1,19 +1,27 @@
 ---
-// One column per year. Each work is a tick at its date on the year's line, and an entry in the list below it.
+// One continuous line, to scale. Labels stand upright on it at their date. Where two dates are too
+// close for their labels, the later label moves right and a short slanted line leads back to its date.
 import { month, type Work } from '../lib/works';
 const { works } = Astro.props as { works: Work[] };
+const DAY = 864e5, PX = 1.6, GAP = 54, TALL = 330, LEAD = 26; // PX: pixels per day. GAP: least space between labels.
 const sorted = [...works].sort((a, b) => +a.data.start - +b.data.start);
-const year = (w: Work) => w.data.start.getUTCFullYear();
-const years = sorted.length ? Array.from({ length: year(sorted.at(-1)!) - year(sorted[0]) + 1 }, (_, i) => year(sorted[0]) + i) : [];
-const at = (w: Work) => `${((+w.data.start - Date.UTC(year(w), 0)) / (Date.UTC(year(w) + 1, 0) - Date.UTC(year(w), 0))) * 100}%`;
-const when = (w: Work) => month(w.data.start).split(' ')[0];
+const t = sorted.map((w) => +w.data.start);
+const from = Math.min(...t) - 30 * DAY;
+const x = (d: number) => Math.round(((d - from) / DAY) * PX);
+let last = -Infinity;
+const items = sorted.map((w) => { const at = x(+w.data.start); last = Math.max(at, last + GAP); return { w, at, px: last }; });
+const width = Math.max(0, last) + GAP;
+const months = [];
+for (let d = new Date(from), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1; x(Date.UTC(y, m)) < width; m++) months.push(new Date(Date.UTC(y, m)));
+const line2 = (w: Work) => [month(w.data.start).split(' ')[0], w.data.event ?? w.data.venue].filter(Boolean).join(', ');
 ---
-<section class="in time" id="timeline">
-  <div class="head"><h2>Timeline</h2><p class="key"><span class="installation">Installations</span><span class="performance">Live sets</span></p></div>
-  <div class="years">{years.map((y) => { const items = sorted.filter((w) => year(w) === y); return (
-    <div><h3>{y}</h3>
-      <div class="axis" aria-hidden="true">{items.map((w) => <i class={w.data.kind} style={`left:${at(w)}`} />)}</div>
-      <ol>{items.map((w) => <li><a class:list={['ev', w.data.kind]} href={`#${w.id}`}><b>{w.data.title}</b><span>{[when(w), w.data.event].filter(Boolean).join(', ')}</span></a></li>)}</ol>
-    </div>); })}
+<section class="time" id="timeline">
+  <div class="in head"><h2>Timeline</h2><p class="key"><span class="installation">Installations</span><span class="performance">Live sets</span></p></div>
+  <div class="strip" tabindex="0" role="region" aria-label="Timeline, scrolls sideways">
+    <div class="track" style={`width:${width}px;height:${TALL + LEAD + 40}px`}>
+      {items.map((e) => <a class:list={['ev', e.w.data.kind]} href={`#${e.w.id}`} style={`left:${e.px}px;bottom:${LEAD + 40}px;max-height:${TALL}px`}><b>{e.w.data.title}</b><span>{line2(e.w)}</span></a>)}
+      <svg width={width} height={LEAD} style={`top:${TALL}px`} aria-hidden="true">{items.map((e) => <line class={e.w.data.kind} x1={e.px + 2} y1="0" x2={e.at + 2} y2={LEAD} />)}</svg>
+      <div class="axis" style={`top:${TALL + LEAD}px`}>{months.map((d, i) => { const year = i === 0 || d.getUTCMonth() === 0; return <i class:list={{ year }} style={`left:${x(+d)}px`}>{year && d.getUTCFullYear()}</i>; })}</div>
+    </div>
   </div>
 </section>

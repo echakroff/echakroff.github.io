@@ -45,4 +45,6 @@ const page = (id: string) => PREVIEW ? (id === '2026-07-electric-sky' ? import.m
   const show = () => { const d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView(); } };
   addEventListener('hashchange', show); show();
   document.querySelectorAll<HTMLAnchorElement>('a.ev, a.hero').forEach((a) => a.addEventListener('click', () => { if (a.hash === location.hash) show(); }));
+  // Start the timeline at the most recent work.
+  const strip = document.querySelector('.strip'); if (strip) strip.scrollLeft = strip.scrollWidth;
 </script>
