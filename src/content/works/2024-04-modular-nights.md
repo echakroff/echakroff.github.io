@@ -3,6 +3,8 @@ title: Modular Nights
 kind: performance
 hidden: false
 start: 2024-04-14
+venue: The Substation
+city: Seattle
 artists:
 - Make Space! Make Space!
 photos:
