@@ -17,7 +17,7 @@ photos:
   alt: Small computer, wiring and controls on the table below a screen with a figure drawn in points of light
 videos:
 - url: /media/rat-fest-2026.mp4
-  label: Interaction, 30 seconds, no sound
+  label: Interaction, 30 seconds
 links:
 - label: R.A.T. Fest 2026 at Real Art Tacoma
   url: https://www.realarttacoma.com/calendar/12032026
