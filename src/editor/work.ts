@@ -66,7 +66,11 @@ export async function work(hub: GitHub) {
     box.addEventListener('input', () => { now[name] = box.checked; changed(); });
     return make('label', { className: 'check' }, box, ` ${label}`);
   };
-  const options = make('div', { className: 'options', hidden: true }, field('Kind', kind), tick('hidden', 'Hide from the site'), tick('front', 'Start open on the front page'));
+  // The large picture is always an installation's.
+  const large = tick('front', 'Use as the large picture on the front page');
+  const showLarge = () => { large.hidden = now.kind !== 'installation'; };
+  kind.addEventListener('input', showLarge); showLarge();
+  const options = make('div', { className: 'options', hidden: true }, field('Kind', kind), tick('hidden', 'Hide from the site'), large);
 
   // The main text.
   const body = richText($('[data-body]'), entry.body, changed);
@@ -191,7 +195,8 @@ export async function work(hub: GitHub) {
     if (now.artists !== (data.artists ?? []).join(', ')) entry.set('artists', now.artists.split(',').map((s: string) => s.trim()).filter(Boolean));
 
     let to = id;
-    const taken = new Set((await hub.files()).files.keys());
+    const current = (await hub.files()).files;
+    const taken = new Set(current.keys());
     if (!to) {
       const base = `${now.start.slice(0, 7)}-${slug(now.title)}`;
       to = base;
@@ -219,6 +224,12 @@ export async function work(hub: GitHub) {
 
     const path = `${WORKS}${to}.md`;
     const changes: Change[] = [{ path, content: entry.toString(), was: version }, ...uploads.map((u) => ({ path: u.path, content: u.photo.file! }))];
+    // Only one work can be the large picture, so choosing this one lets go of the others.
+    if (now.kind === 'installation' && now.front && !data.front) await Promise.all([...current].map(async ([p, was]) => {
+      if (p === path || !p.startsWith(WORKS) || !p.endsWith('.md')) return;
+      const other = new Entry(await hub.read(was));
+      if (other.data.front) { other.set('front', false); changes.push({ path: p, content: other.toString(), was }); }
+    }));
     const done = await hub.save(changes, `${id ? 'Edit' : 'Add'} "${now.title}" (page editor)`);
     version = done.versions.get(path);
     for (const u of uploads) { u.photo.item = { ...u.photo.item, image: `/${u.path}` }; u.photo.file = undefined; }
