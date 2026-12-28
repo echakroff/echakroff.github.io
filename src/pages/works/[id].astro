@@ -1,9 +1,7 @@
 ---
 import { render } from 'astro:content';
-import { Image } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
-import Videos from '../../components/Videos.astro';
-import Facts from '../../components/Facts.astro';
+import WorkPage from '../../components/Work.astro';
 import { PREVIEW, photos, visible } from '../../lib/works';
 
 export async function getStaticPaths() {
@@ -11,25 +9,10 @@ export async function getStaticPaths() {
 }
 const { w } = Astro.props;
 const { Content } = await render(w);
-const [first, ...rest] = photos(w);
 const d = w.data;
 const heading = [d.event, d.start.getUTCFullYear()].filter(Boolean).join(', ');
-const kind = d.kind === 'performance' ? 'Live set' : 'Installation';
-const steps = d.process.filter((s) => s.name || s.text);
-const links = d.links.filter((l) => l.url);
 const home = PREVIEW ? import.meta.env.PUBLIC_OVERVIEW_URL : import.meta.env.BASE_URL;
 ---
-<Page title={`${d.title}, ${heading}`} description={d.medium ?? d.title} home={home}>
-  <div class={d.kind}>
-  {first && <div class="hero"><Image src={first.src} alt={first.alt} width={1600} widths={[700, 1280, 1600]} sizes="100vw" loading="eager" />{first.credit && <p class="in credit">{first.credit}</p>}</div>}
-  <section class="in top"><div><p class="kind">{kind}</p><h1><span>{d.title}</span><span>{heading}</span></h1><Content /></div><Facts work={w} /></section>
-  {steps.length > 0 && <section class="path"><div class="in"><h2>How it works</h2><ol>{steps.map((s) => <li><b>{s.name}</b>{s.text}</li>)}</ol></div></section>}
-  <section class="in media">
-    {rest.length > 0 && <div class="stills">{rest.map((p) => <figure><Image src={p.src} alt={p.alt} width={1000} />{p.credit && <figcaption>{p.credit}</figcaption>}</figure>)}</div>}
-    {(d.videos.length > 0 || links.length > 0) && <h2>Video and links</h2>}
-    <Videos items={d.videos} />
-    {links.length > 0 && <ul class="rows">{links.map((l) => <li><a href={l.url}><b>{l.label ?? l.url}</b><span>Open</span></a></li>)}</ul>}
-    {home && <p class="back"><a href={home}>All works</a></p>}
-  </section>
-  </div>
+<Page title={`${d.title}, ${heading}`} description={d.medium ?? d.title} home={home} editPath={`edit/work/?id=${w.id}`}>
+  <WorkPage d={d} pics={photos(w)} home={home}><Content /></WorkPage>
 </Page>

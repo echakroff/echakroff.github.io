@@ -1,10 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+export { dates, month } from './dates';
 
 export type Work = CollectionEntry<'works'>;
 export const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('/src/uploads/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
+export const files = import.meta.glob<{ default: ImageMetadata }>('/src/uploads/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
 
 /** Photos whose file really exists. A wrong file name is skipped with a warning instead of breaking the site. */
 export function photos(w: Work) {
@@ -26,17 +27,9 @@ export function player(url: string) {
   return flickr ? { src: `https://embedr.flickr.com/photos/${flickr}`, from: 'flickr' } : undefined;
 }
 
-export async function visible() {
-  return (await getCollection('works', (w) => !w.data.hidden)).sort((a, b) => +b.data.start - +a.data.start);
+export async function everything() {
+  return (await getCollection('works')).sort((a, b) => +b.data.start - +a.data.start);
 }
+export const visible = async () => (await everything()).filter((w) => !w.data.hidden);
 
-const f = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
-export function dates({ start: a, end: b }: { start: Date; end?: Date }) {
-  const full = { month: 'long', day: 'numeric', year: 'numeric' } as const;
-  if (!b || +a === +b) return f(a, full);
-  const sameYear = a.getUTCFullYear() === b.getUTCFullYear();
-  if (sameYear && a.getUTCMonth() === b.getUTCMonth()) return `${f(a, { month: 'long', day: 'numeric' })} to ${b.getUTCDate()}, ${b.getUTCFullYear()}`;
-  return `${f(a, sameYear ? { month: 'long', day: 'numeric' } : full)} to ${f(b, full)}`;
-}
-export const month = (d: Date) => f(d, { month: 'long', year: 'numeric' });
 export const place = (w: Work) => [w.data.venue, w.data.city].filter(Boolean).join(', ');
