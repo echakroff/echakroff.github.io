@@ -9,7 +9,22 @@ Saving a change to the `main` branch publishes the site automatically, usually w
 2. Open the **Actions** tab, choose **Publish site** and press **Run workflow**.
 3. Go to https://app.pagescms.org, sign in with GitHub, and install its GitHub App on this repository only. The free plan covers everything here.
 
-## Edit with forms (easiest)
+## Edit on the page (easiest)
+
+Open https://echakroff.github.io/edit/. The first time, it asks for a key from GitHub and shows how to make one. The key lasts a year, then you make a new one the same way.
+
+- **Change words:** click any outlined text and type. The dates, main text and captions work the same way.
+- **Change a work:** open it on the front page and press **Edit this work**. While you are connected, every page of the site also has an **Edit** link at the top.
+- **Add a work:** press **Add a work** in the bar at the bottom.
+- **Photos:** press **Add photos**, or drop them on the page. They are resized for the web, and camera and location details are removed. **Earlier** and **Later** change the order, and the first photo is the main one.
+- **Hide or delete a work:** press **Options**.
+- **Publish:** nothing changes on the site until you press **Publish**. The bar tells you when the change is live.
+
+Treat the key like a password. **Disconnect** on the front page of the editor removes it from that browser, and https://github.com/settings/personal-access-tokens cancels it everywhere.
+
+The editor's code is in `src/editor`. It draws pages with the same components as the site, so a change to the design shows up in the editor too.
+
+## Edit with forms
 
 At https://app.pagescms.org, open this repository.
 

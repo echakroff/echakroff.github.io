@@ -1,0 +1,49 @@
+/* The editor's own parts are white with black text, so they read as tools and not as part of the site. */
+[hidden]{display:none!important}
+#editbar,#signin,.phototools,.textbar,.controls,.fields,.add,.options{font:15px/1.4 system-ui,sans-serif}
+#editbar button,#signin button,.phototools button,.textbar button,.controls button,.add button{font:inherit;color:#111;background:#fff;border:1px solid #111;border-radius:4px;padding:6px 11px;min-height:34px;cursor:pointer}
+#editbar button:disabled,.controls button:disabled{opacity:.4;cursor:default}
+#editbar button.main,#signin button{background:#1257c9;border-color:#1257c9;color:#fff}
+#editbar button.quiet{border-color:transparent}
+#editbar button:hover:not(:disabled,.main),.controls button:hover:not(:disabled),.textbar button:hover,.add button:hover{background:#e6e9ee}
+.textbar button[aria-pressed=true]{background:#111;color:#fff}
+#editbar input,#editbar select,#signin input,.fields input,.phototools input,.textbar input{font:inherit;color:#111;background:#fff;border:1px solid #767676;border-radius:4px;padding:6px 8px;color-scheme:light;accent-color:#1257c9}
+#editbar :focus-visible,#signin :focus-visible,.phototools :focus-visible,.textbar :focus-visible{outline:3px solid #1257c9;outline-offset:2px}
+
+#editbar{position:fixed;inset:auto 0 0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(16px,4vw);background:#fff;color:#111;border-top:1px solid #111}
+#editbar p{margin:0;flex:1 1 220px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.options{position:absolute;right:max(16px,4vw);bottom:calc(100% + 10px);display:grid;gap:12px;justify-items:start;padding:16px;background:#fff;border:1px solid #111;border-radius:6px;max-width:calc(100vw - 32px)}
+body:has(#editbar){padding-bottom:110px}
+
+#signin{max-width:560px;width:calc(100vw - 32px);border:0;border-radius:8px;padding:26px 28px;background:#fff;color:#111}
+#signin::backdrop{background:rgb(0 0 0/.65)}
+#signin h2{font:600 22px/1.2 system-ui,sans-serif;margin:0 0 10px}
+#signin p{margin:0 0 12px}#signin ol{margin:0 0 16px;padding-left:22px}#signin li{margin-bottom:8px}
+#signin a{color:#1257c9}#signin label{display:block;margin-bottom:12px}
+#signin [name=key]{display:block;width:100%;margin-top:4px}
+#signin .small{font-size:14px;color:#444}#signin .problem{color:#a31515}#signin .problem:empty{display:none}
+
+/* Text that can be changed. */
+[contenteditable]{outline:1px dashed color-mix(in srgb,currentColor 50%,transparent);outline-offset:3px;border-radius:2px;cursor:text}
+[contenteditable]:hover{outline-style:solid}
+[contenteditable]:focus{outline:2px solid currentColor}
+[data-hint]:empty::before{content:attr(data-hint);opacity:.6;font-weight:400}
+[data-edit]:empty{display:inline-block;min-width:4em}
+h1 span span,h1 span span:empty{display:inline}
+.rows a>b{min-width:4em}
+.tiptap{min-height:3em}.tiptap>p:only-child:has(>br:only-child)::before{content:'Describe the work';opacity:.6;float:left;height:0}.tiptap>:last-child{margin-bottom:0}
+.textbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.textbar .link{display:flex;gap:6px;flex-basis:100%}.textbar .link input{flex:1}
+.note{opacity:.8;font-style:italic}
+
+.fields{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}
+.fields label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rows .fields label:first-child{flex:1 1 280px}.rows .fields label:first-child input{flex:1}
+.controls{display:flex;flex-wrap:wrap;gap:6px}
+.rows .controls{padding-bottom:14px}.path .controls{margin-top:12px}
+.add{margin:14px 0 0}.media .stills+.add{margin:0 0 40px}.stills:empty{display:none}[data-list=videos]{margin-bottom:28px}
+[data-photo]{position:relative}
+.phototools{display:grid;gap:8px;padding:10px;background:#fff;color:#111}
+.phototools input{width:100%}
+.recent{margin-bottom:28px}

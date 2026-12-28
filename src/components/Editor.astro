@@ -1,0 +1,40 @@
+---
+// The page editor's sign-in box and bottom bar. The editing itself is in src/editor.
+import { getImage } from 'astro:assets';
+import { files } from '../lib/works';
+const { page } = Astro.props;
+// Ready-made web sizes of the photos already on the site, by file name.
+const pictures: Record<string, string> = {};
+if (page === 'work') for (const [path, file] of Object.entries(files)) {
+  pictures[path] = (await getImage({ src: file.default, width: Math.min(1280, file.default.width) })).src;
+}
+const settings = { page, base: import.meta.env.BASE_URL, repo: process.env.GITHUB_REPOSITORY ?? 'echakroff/echakroff.github.io', pictures };
+const key = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({
+  name: 'Portfolio page editor', description: 'Lets the page editor save changes to the portfolio site.',
+  target_name: settings.repo.split('/')[0], expires_in: '366', contents: 'write',
+})}`;
+---
+<script type="application/json" id="editor-settings" set:html={JSON.stringify(settings).replace(/</g, '\\u003c')} />
+<dialog id="signin">
+  <form>
+    <h2>Connect the editor to your site</h2>
+    <p>You do this once. The editor saves with a key that you make on GitHub, and the key works on this site's files only.</p>
+    <ol>
+      <li><a href={key} target="_blank" rel="noopener">Make a key on GitHub</a>. The name and permission are filled in for you.</li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>{settings.repo.split('/')[1]}</b>.</li>
+      <li>Press <b>Generate token</b>, copy it, and paste it here.</li>
+    </ol>
+    <label>Key <input name="key" type="password" autocomplete="current-password" required placeholder="github_pat_…" /></label>
+    <label class="check"><input name="keep" type="checkbox" checked /> Stay connected in this browser</label>
+    <p class="small">Leave that off on a shared computer. The key is kept in this browser and sent only to GitHub.</p>
+    <p class="problem" role="alert"></p>
+    <button>Connect</button>
+  </form>
+</dialog>
+<div id="editbar">
+  <p role="status">Loading…</p>
+  <div class="tools"></div>
+</div>
+<script>
+  import '../editor/main';
+</script>

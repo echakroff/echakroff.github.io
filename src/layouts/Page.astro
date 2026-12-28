@@ -2,7 +2,10 @@
 import { getEntry } from 'astro:content';
 import { PREVIEW } from '../lib/works';
 import '../styles.css';
-const { title, description, home = import.meta.env.BASE_URL } = Astro.props;
+import Editor from '../components/Editor.astro';
+// edit is 'front' or 'work' on the two page-editor pages, and unset on every public page.
+const { title, description, editPath, edit } = Astro.props;
+const { home = import.meta.env.BASE_URL + (edit ? 'edit/' : '') } = Astro.props;
 const me = (await getEntry('about', 'about'))!.data.name;
 ---
 <!DOCTYPE html>
@@ -13,9 +16,17 @@ const me = (await getEntry('about', 'about'))!.data.name;
 <meta name="description" content={description}>
 {PREVIEW && <meta name="claude:search" content="Preview of a sound artist's portfolio site: a large night photograph, a timeline of installations and live sets, and a list of works that expand in place. Dark page with a bright blue band." />}
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+{edit && <meta name="robots" content="noindex">}
 </head>
 <body>
-<header><div class="in"><a href={home}><b>{me}</b></a><nav><a href={`${home}#works`}>Works</a><a href={`${home}#timeline`}>Timeline</a><a href={`${home}#about`}>About</a></nav></div></header>
+<header><div class="in"><a href={home}><b data-edit={edit === 'front' ? 'name' : undefined} data-hint={edit === 'front' ? 'Site title' : undefined}>{me}</b></a><nav><a href={`${home}#works`}>Works</a><a href={`${home}#timeline`}>Timeline</a><a href={`${home}#about`}>About</a></nav></div></header>
 <main><slot /></main>
+{edit && <Editor page={edit} />}
+{!edit && !PREVIEW && editPath && <script is:inline define:vars={{ href: import.meta.env.BASE_URL + editPath }}>
+  // Only shows in a browser that has signed in to the page editor.
+  if (localStorage.getItem('site-editor-key') || sessionStorage.getItem('site-editor-key')) {
+    document.querySelector('header nav').append(Object.assign(document.createElement('a'), { href, textContent: 'Edit' }));
+  }
+</script>}
 </body>
 </html>

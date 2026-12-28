@@ -1,0 +1,10 @@
+---
+// The editor for one work, or a new one. It draws an empty work with the real page design; src/editor/work.ts fills it in.
+import Page from '../../../layouts/Page.astro';
+import WorkPage from '../../../components/Work.astro';
+const blank = {
+  title: '', kind: 'installation' as const, hidden: false, front: false, start: new Date(0), artists: [], photos: [],
+  videos: [{ url: '#', label: '', link_only: false }], process: [{ name: '', text: '' }], links: [{ url: '#', label: '' }],
+};
+---
+<Page title="Edit a work" edit="work"><WorkPage d={blank as any} pics={[]} edit><div data-body></div></WorkPage></Page>
