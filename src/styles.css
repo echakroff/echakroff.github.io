@@ -15,7 +15,7 @@ header .in{display:flex;justify-content:space-between;gap:0 16px;flex-wrap:wrap}
 header a{display:inline-block;padding:14px 0;text-decoration:none}header nav a+a{margin-left:22px}
 .hero{display:block}
 .hero img{height:min(56vh,56vw);min-height:240px;object-fit:cover;object-position:50% 45%}
-h1.intro{font-size:24px;line-height:1.25;margin:24px auto 36px;text-wrap:pretty}
+.intro{padding-block:26px 40px}.intro h1{font-size:24px;line-height:1.25;margin:0 0 4px;text-wrap:pretty}.intro p{margin:0;color:var(--dim)}
 
 /* One color per kind of work, used everywhere that kind appears. Change it here. */
 .installation{--k:#2fc4ff;--band:#06334a}

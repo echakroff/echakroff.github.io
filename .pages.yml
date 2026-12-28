@@ -26,7 +26,7 @@ content:
             - { value: performance, label: Live set }
             - { value: exhibition-design, label: Exhibition design }
       - { name: hidden, label: Hide from the site, type: boolean, default: false }
-      - { name: front, label: Start open on the front page, type: boolean, default: false }
+      - { name: front, label: Use as the large picture on the front page, type: boolean, default: false }
       - { name: event, label: Event or festival, type: string }
       - { name: start, label: First day, type: date, required: true }
       - { name: end, label: Last day, type: date, description: Leave empty for a one-day event. }
